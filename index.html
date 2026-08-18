@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vollcat Store | متجر ملابس فاخر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط العروض -->
+    <div class="story-bar">
+        <div class="story-content">
+            ⚡ سيفوتك عرض الصيف! خصومات تصل إلى 40% على جميع ملابس Vollcat Store لفترة محدودة 🔥 ⚡
+        </div>
+    </div>
+
+    <!-- الهيدر واللوجو -->
+    <header>
+        <div class="brand-logo">
+            <i class="fa-solid fa-cat"></i> VOLLCAT <span>STORE</span>
+        </div>
+        <button class="admin-btn" id="btn-admin-trigger">
+            <i class="fa-solid fa-user-shield"></i> الإشراف
+        </button>
+    </header>
+
+    <!-- شريط الأقسام الدائرية (استوري أمازون) -->
+    <div class="categories-stories-wrapper">
+        <div class="categories-stories">
+            <div class="story-item active" data-category="الكل">
+                <div class="story-circle"><i class="fa-solid fa-border-all"></i></div>
+                <span>الكل</span>
+            </div>
+            <div class="story-item" data-category="تيشيرتات">
+                <div class="story-circle"><i class="fa-solid fa-shirt"></i></div>
+                <span>تيشيرتات</span>
+            </div>
+            <div class="story-item" data-category="هوديز">
+                <div class="story-circle"><i class="fa-solid fa-user-ninja"></i></div>
+                <span>هوديز</span>
+            </div>
+            <div class="story-item" data-category="بنطلونات">
+                <div class="story-circle"><i class="fa-solid fa-user-gear"></i></div>
+                <span>بنطلونات</span>
+            </div>
+            <div class="story-item" data-category="جواكت">
+                <div class="story-circle"><i class="fa-solid fa-vest"></i></div>
+                <span>جواكت</span>
+            </div>
+            <div class="story-item" data-category="بوكسرات">
+                <div class="story-circle"><i class="fa-solid fa-boxers"></i></div>
+                <span>بوكسرات</span>
+            </div>
+            <div class="story-item" data-category="فانلات وشيلان">
+                <div class="story-circle"><i class="fa-solid fa-square-full"></i></div>
+                <span>ملابس داخلية</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- أزرار فلترة السعر السريعة -->
+    <div class="price-filter-wrapper">
+        <div class="price-filter-chips">
+            <button class="price-chip active" data-max="all">🔥 الكل</button>
+            <button class="price-chip" data-max="150">حتى 150 ج.م</button>
+            <button class="price-chip" data-max="300">حتى 300 ج.م</button>
+            <button class="price-chip" data-max="500">حتى 500 ج.م</button>
+            <button class="price-chip" data-max="1000">أكثر من 500 ج.م</button>
+        </div>
+    </div>
+
+    <!-- عنوان المعرض وشريط البحث -->
+    <div class="section-title">
+        <i class="fa-solid fa-shirt" style="color: var(--accent-neon);"></i> تشكيلة الملابس
+    </div>
+    
+    <div class="search-wrapper">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="ابحث عن منتج بالاسم...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+
+    <!-- شبكة عرض المنتجات (عمودين على الموبايل) -->
+    <main class="products-grid" id="products-container"></main>
+
+    <!-- شريط السلة والسداد -->
+    <div class="cart-bar">
+        <div class="cart-info">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">الإجمالي:</span><br>
+            <strong><span id="total-price">0</span> ج.م</strong>
+        </div>
+        <button class="btn-checkout" id="checkout-btn">
+            تأكيد الطلب عبر الواتساب <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+        </button>
+    </div>
+
+    <!-- زر الشات العائم للمساعد الذكي -->
+    <button class="ai-chat-btn" id="ai-chat-trigger">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <!-- نافذة الشات للمساعد الذكي -->
+    <div class="ai-chat-window" id="ai-chat-window">
+        <div class="ai-chat-header">
+            <span><i class="fa-solid fa-bot"></i> مساعد Vollcat الذكي</span>
+            <span class="close-ai-chat" id="close-ai-chat">&times;</span>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg bot">أهلاً بك 👋 أنا مساعد Vollcat الذكي. كيف يمكنني مساعدتك اليوم؟</div>
+        </div>
+        <div class="ai-chat-input-area">
+            <input type="text" id="ai-input" placeholder="اكتب سؤالك هنا...">
+            <button id="ai-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- نافذة دليل المقاسات -->
+    <div class="modal" id="size-guide-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-size-modal">&times;</span>
+            <h3 class="modal-title"><i class="fa-solid fa-ruler-combined"></i> جدول المقاسات</h3>
+            <table class="size-table">
+                <thead>
+                    <tr><th>المقاس</th><th>العرض</th><th>الطول</th><th>الوزن المناسب</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>S</td><td>52 سم</td><td>68 سم</td><td>50 - 65 كجم</td></tr>
+                    <tr><td>M</td><td>55 سم</td><td>71 سم</td><td>65 - 75 كجم</td></tr>
+                    <tr><td>L</td><td>58 سم</td><td>74 سم</td><td>75 - 85 كجم</td></tr>
+                    <tr><td>XL</td><td>62 سم</td><td>77 سم</td><td>85 - 100 كجم</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- نافذة لوحة الإشراف -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-admin-modal">&times;</span>
+            
+            <div id="admin-login-view">
+                <h3 class="modal-title"><i class="fa-solid fa-lock"></i> دخول لوحة الإشراف</h3>
+                <div class="form-group">
+                    <label>أدخل الرقم السري:</label>
+                    <input type="password" id="admin-pass-input" placeholder="******">
+                </div>
+                <button class="btn-submit" id="login-btn">تسجيل الدخول</button>
+            </div>
+
+            <div id="admin-dashboard-view" style="display: none;">
+                <h3 class="modal-title"><i class="fa-solid fa-sliders"></i> لوحة تحكم Vollcat</h3>
+                
+                <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">
+                    <h4 style="color: #fff; font-size: 0.95rem; margin-bottom: 10px;" id="form-action-title">إضافة منتج جديد</h4>
+                    <input type="hidden" id="edit-prod-id" value="">
+                    
+                    <div class="form-group">
+                        <label>اسم القطعة:</label>
+                        <input type="text" id="new-prod-name" placeholder="مثال: بوكسر قطن ناعم">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>الفئة / القسم:</label>
+                        <select id="new-prod-category">
+                            <option value="تيشيرتات">تيشيرتات</option>
+                            <option value="هوديز">هوديز</option>
+                            <option value="بنطلونات">بنطلونات</option>
+                            <option value="جواكت">جواكت</option>
+                            <option value="بوكسرات">بوكسرات</option>
+                            <option value="فانلات وشيلان">فانلات وملابس داخلية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>السعر الحالي (ج.م):</label>
+                        <input type="number" id="new-prod-price" placeholder="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label>السعر القديم قبل الخصم (اختياري):</label>
+                        <input type="number" id="new-prod-old-price" placeholder="200">
+                    </div>
+
+                    <div class="form-group">
+                        <label>نسبة الخصم % (مثال: 20):</label>
+                        <input type="number" id="new-prod-discount" placeholder="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label>صور المنتج:</label>
+                        <input type="file" id="new-prod-file" accept="image/*" multiple>
+                        <div id="images-preview-container" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; justify-content: center;"></div>
+                    </div>
+
+                    <button class="btn-submit" id="save-prod-btn">إضافة للمتجر</button>
+                    <button class="btn-delete" style="width: 100%; margin-top: 5px; display: none;" id="cancel-edit-btn">إلغاء التعديل</button>
+                </div>
+
+                <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;">
+                    <h4 style="color: #fff; font-size: 0.95rem; margin-bottom: 10px;">رقم استلام الطلبات (واتساب)</h4>
+                    <div class="form-group">
+                        <label>الرقم مع كود الدولة:</label>
+                        <input type="text" id="admin-phone-input">
+                    </div>
+                    <button class="btn-submit" style="background: #25d366;" id="save-phone-btn">حفظ الرقم</button>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="color: #fff; font-size: 0.95rem;">المنتجات الحالية</h4>
+                        <button class="btn-delete" id="delete-all-btn" style="font-size: 0.75rem; padding: 4px 8px;">حذف كافة المنتجات</button>
+                    </div>
+                    <div id="admin-products-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
